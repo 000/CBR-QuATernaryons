@@ -4,7 +4,7 @@ A close match in episodic memory can still violate a rule. This project explores
 
 ## Where the work stands
 
-Version 0.2.2 is a 12-page pre-submission manuscript in co-author review. The PDF and LaTeX source ZIP are private pending Shreyan Gondaliya’s approval for public release.
+Version 0.2.3 is a 12-page pre-submission manuscript in co-author review. The PDF and LaTeX source ZIP are private pending Shreyan Gondaliya’s approval for public release.
 
 The CPU pilot used 500 generated queries. With the rule mask enabled, the operator found 400 of 400 planted eligible targets and abstained on all 100 queries with no eligible case. With the mask disabled, it selected an ineligible case in every fixture. A separate test compared rotor adaptation with an independent rotation formula. These fixtures isolate the mechanics of the operator. End-to-end long-context accuracy, abstention calibration, and the inference speed of the proposed episodic operator remain open questions.
 
@@ -17,7 +17,18 @@ On an Apple M3 Ultra, `llama-bench` build `b12977` decoded more slowly with a st
 | 128 | 348.6 | 277.3 | −20.5% |
 | 1,024 | 334.1 | 277.9 | −16.8% |
 
-These measurements cover the stock Metal backend. Matched NVIDIA decode timings and an integrated RotorQuant benchmark remain open.
+### Matched NVIDIA CUDA test on a Colab Tesla T4
+
+The T4 ran the same stock llama.cpp build, model weights, cache formats, and starting depths as the Metal control. Each table entry is the median of six measurements: 128-token prefill or 32-token decode. The four blocks ran in FP16, Q4_0, Q4_0, FP16 order, for 48 timed samples overall. Checks confirmed that all 31 model layers were offloaded and that CUDA held the KV and compute buffers for both formats.
+
+| Starting depth (tokens) | Phase | FP16 KV (tokens/s) | Q4_0 KV (tokens/s) | Q4_0 change from FP16 |
+| ---: | --- | ---: | ---: | ---: |
+| 128 | Prefill | 11,699.8 | 10,822.5 | −7.5% |
+| 128 | Decode | 454.9 | 410.7 | −9.7% |
+| 1,024 | Prefill | 8,473.3 | 7,761.6 | −8.4% |
+| 1,024 | Decode | 430.2 | 389.4 | −9.5% |
+
+In a separate allocation check at 1,280 cache cells, the T4's KV buffer shrank from 28.12 MiB with FP16 to 7.92 MiB with Q4_0. Stock Q4_0 saved cache memory and decoded more slowly at both tested depths. The RotorQuant comparison on the same case bank and queries remains open.
 
 ## Questions worth testing
 
