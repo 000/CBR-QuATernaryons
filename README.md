@@ -6,6 +6,8 @@
 
 ## How the rule works
 
+![In this teaching example, A scores 0.94 but fails the rule. B and C pass, and B ranks first with 0.81.](assets/eligible.png)
+
 Imagine three past cases with similarity scores from 0 to 1. A score ranks a match. A separate rule determines whether the case can contribute.
 
 | Case | Similarity | Prerequisite | Result |
@@ -15,6 +17,17 @@ Imagine three past cases with similarity scores from 0 to 1. A score ranks a mat
 | C | 0.67 | Passes | Also eligible |
 
 In this invented example, **B** ranks first among eligible cases. The full operator can combine eligible values. Every excluded case gets zero weight. If all cases fail, the null option routes attention back to the local window.
+
+<details>
+<summary>What happens if all three fail?</summary>
+
+![All three cases fail the prerequisite. The model returns to recent context.](assets/fallback.png)
+
+The scores still read 0.94, 0.81, and 0.67. None of the three cases contributes. The model uses its recent context.
+
+</details>
+
+[Watch the 10-second comparison](https://github.com/000/CBR-QuATernaryons/raw/refs/heads/main/assets/rule-shift.mp4) · [Trace the three decisions](assets/eligibility.png)
 
 ## Project status
 
@@ -57,6 +70,10 @@ In a separate allocation check at 1,280 cache cells, the T4's KV buffer shrank f
 If one question overlaps with your work, an issue with a counterexample, a link to a baseline, or a small reproducibility plan is a useful first step. The initial experiments can use synthetic inputs and a local CPU. Participation is voluntary, and the proposed tasks require no paid compute, consulting, or proprietary dependencies. [Open a research issue](https://github.com/000/CBR-QuATernaryons/issues/new)
 
 A contribution that develops into study design, implementation or analysis, and interpretation or writing can become a co-author collaboration. We would agree on scope and credit together and ask everyone named as an author to review and approve the manuscript.
+
+## Learning companion
+
+The [16 interactive lessons](https://quaternaryons.purposebuilt.app/lessons/) start with arithmetic and lead into embeddings, rotations, attention, and memory. The original companion posters show how a change in time affects throughput and how attention combines two values. [Figma Riff](https://www.figma.com/riffs/b0cab254-2434-446d-90c4-fc26d35ee34e) · [Pen workspace](https://www.pen.dev/aiops/cbr-quaternaryons)
 
 ## Related work
 
