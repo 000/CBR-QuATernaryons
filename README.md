@@ -27,7 +27,7 @@ The scores still read 0.94, 0.81, and 0.67. None of the three cases contributes.
 
 </details>
 
-[Watch the 10-second comparison](https://github.com/000/CBR-QuATernaryons/raw/refs/heads/main/assets/rule-shift.mp4) · [Trace the three decisions](assets/eligibility.png)
+[Watch the 10-second lesson on Figma](https://www.figma.com/riffs/c63f676d-1ca5-46b9-81dd-0c026a5c8ab0) · [View all three graphics on Pen](https://www.pen.dev/aiops/cbr-quaternaryons) · [Trace the decisions](assets/eligibility.png) · [Download the MP4](https://github.com/000/CBR-QuATernaryons/raw/refs/heads/main/assets/rule-shift.mp4)
 
 ## Project status
 
@@ -73,7 +73,7 @@ A contribution that develops into study design, implementation or analysis, and 
 
 ## Learning companion
 
-The [16 interactive lessons](https://quaternaryons.purposebuilt.app/lessons/) start with arithmetic and lead into embeddings, rotations, attention, and memory. The original companion posters show how a change in time affects throughput and how attention combines two values. [Figma Riff](https://www.figma.com/riffs/b0cab254-2434-446d-90c4-fc26d35ee34e) · [Pen workspace](https://www.pen.dev/aiops/cbr-quaternaryons)
+The [16 interactive lessons](https://quaternaryons.purposebuilt.app/lessons/) start with arithmetic and lead into embeddings, rotations, attention, and memory. The original companion posters show how a change in time affects throughput and how attention combines two values. [See the original arithmetic and attention lesson](https://www.figma.com/riffs/b0cab254-2434-446d-90c4-fc26d35ee34e)
 
 ## Related work
 
