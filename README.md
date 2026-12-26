@@ -1,10 +1,26 @@
 # CBR-QuATernaryons
 
-A close match in episodic memory can still violate a rule. This project explores how quaternion rotor attention could retrieve useful precedents while giving ineligible cases exactly zero weight. It combines projective retrieval, a deterministic rule mask, fractional rotor adaptation of values, and a null option that returns attention to the local window when the episodic bank has no admissible case.
+**When a memory looks relevant, what makes it safe to reuse?** A strong match can still fail a prerequisite. CBR-QuATernaryons combines similarity search with explicit rules and a fallback. We also study which keys and values in a transformer’s memory benefit most from higher precision.
 
-## Where the work stands
+[Explore the interactive lessons](https://quaternaryons.purposebuilt.app/lessons/) · [Read the math guide](https://quaternaryons.purposebuilt.app/guide/) · [Inspect the experiment costs](https://quaternaryons.purposebuilt.app/costs/)
 
-Version 0.2.3 is a 12-page pre-submission manuscript in co-author review. The PDF and LaTeX source ZIP are private pending Shreyan Gondaliya’s approval for public release.
+## How the rule works
+
+Imagine three past cases with similarity scores from 0 to 1. A score ranks a match. A separate rule determines whether the case can contribute.
+
+| Case | Similarity | Prerequisite | Result |
+| :--- | ---: | :--- | :--- |
+| A | 0.94 | Fails | Excluded |
+| B | 0.81 | Passes | Highest eligible score |
+| C | 0.67 | Passes | Also eligible |
+
+In this invented example, **B** ranks first among eligible cases. The full operator can combine eligible values. Every excluded case gets zero weight. If all cases fail, the null option routes attention back to the local window.
+
+## Project status
+
+The current manuscript is **v1.0 RC3 Revision 1**. Preprint deposit is pending. This page covers the learning companion and previously public measurements. The manuscript, source archive, research code and supporting materials have separate release decisions.
+
+## Earlier public benchmarks
 
 The CPU pilot used 500 generated queries. With the rule mask enabled, the operator found 400 of 400 planted eligible targets and abstained on all 100 queries with no eligible case. With the mask disabled, it selected an ineligible case in every fixture. A separate test compared rotor adaptation with an independent rotation formula. These fixtures isolate the mechanics of the operator. End-to-end long-context accuracy, abstention calibration, and the inference speed of the proposed episodic operator remain open questions.
 
@@ -44,7 +60,7 @@ A contribution that develops into study design, implementation or analysis, and 
 
 ## Related work
 
-- Shreyan Dushyant Gondaliya’s **QuATernaryons** preprint is the precursor for the quaternion rotor direction. [Versioned record](https://doi.org/10.5281/zenodo.23530592)
+- Shreyan Dushyant Gondaliya’s **QuATernaryons** introduced the calibrated rotor butterfly. The independent implementation follows v0.2.0. The updated preprint describes the revised mixing analysis and additional methods. [v0.2.0](https://doi.org/10.5281/zenodo.23530592) · [v0.3.0](https://doi.org/10.5281/zenodo.25590315)
 - Tanat Tonguthaisri’s **Enhancing Academic Advisement with Case-Based Reasoning** motivates checking prerequisites separately from similarity. [Digital edition](https://arxiv.org/abs/2611.08572)
 - John D. Pope’s **RotorQuant** investigates rotor transforms for KV-cache compression. It motivates a concrete comparison of memory budgets and retrieval fidelity for this project. [Technical report](https://www.scrya.com/rotorquant/)
 - Scrya’s **veloCity** offers a separate example of making system history inspectable through a small event format. It is relevant to the question of how to trace the decisions behind memory retrieval. [Repository](https://github.com/scrya-com/velocity)
